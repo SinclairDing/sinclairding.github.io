@@ -1,6 +1,6 @@
 # beyeting' blog
 
-基于 Jekyll 和 Chirpy 的中文个人博客。已发布到 <https://sinclairding.github.io/>，源码仓库为 <https://github.com/SinclairDing/sinclairding.github.io>。没有修改 `blog.beyeting.com` 的域名或内容。示例文章不是从旧博客恢复的文章。
+基于 Jekyll 和 Chirpy 的中文个人博客。已发布到 <https://sinclairding.github.io/>，源码仓库为 <https://github.com/SinclairDing/sinclairding.github.io>。原博客四篇公开文章及配图已恢复到本工程，没有修改 `blog.beyeting.com` 的域名或内容。
 
 ## 环境与来源
 
@@ -61,7 +61,7 @@ bundle exec jekyll serve
 | 文章作者 | `_data/authors.yml`，默认作者在 `_config.yml` 中设置 |
 | 图片 | `assets/img/` |
 
-示例文章包含封面、分类、标签、标题、提示、引用、代码和图片，可先复制它来写新文章：
+新文章可以使用下面的 Front Matter，然后在其后继续编写 Markdown：
 
 ```yaml
 ---
@@ -76,7 +76,18 @@ tags: [日常]
 
 `url` 是最终站点的协议和域名，不带结尾斜杠；`baseurl` 是部署子路径，例如 `/my-blog`，部署到域名根目录时留空。预览时无需填写原博客域名。正文中的站内链接使用 Liquid 的 `relative_url` 过滤器，本地图片使用 `/assets/img/...`，由 Chirpy 处理项目子路径。
 
-评论、统计和社交账户默认关闭。头像和站点图标已从原博客恢复，原文件分别存放在 `assets/img/avatar/avatar.jpg` 和 `assets/img/favicons/`，展示时不依赖原站。标签页图标、Apple 触屏图标和 PWA 图标都使用原站文件，并支持项目子路径。示例封面仍为占位图。主题保留默认页脚；旧文章和原站页脚定制尚未迁移。
+评论、统计和社交账户默认关闭。头像和站点图标已从原博客恢复，原文件分别存放在 `assets/img/avatar/avatar.jpg` 和 `assets/img/favicons/`，展示时不依赖原站。标签页图标、Apple 触屏图标和 PWA 图标都使用原站文件，并支持项目子路径。主题保留默认页脚，原站页脚定制尚未迁移。
+
+### 从原博客恢复的文章
+
+| 发布日期 | 文章 | 保留的路径 |
+| --- | --- | --- |
+| 2025-04-05 | 生与死 | `/posts/sys/` |
+| 2025-03-06 | 善意的竞争 | `/posts/sydjz/` |
+| 2024-07-19 | 北京之旅的回望 \| 为什么是王小波 | `/posts/wsmswxb/` |
+| 2023-12-28 | 利兹与青鸟 | `/posts/lzyqn/` |
+
+以上内容从原站公开页面恢复：保留正文段落 HTML、精确发布时间、分类、空标签状态、封面和正文配图。文章文件是带 Jekyll Front Matter 的 `.md` 文件，正文保留 HTML 以避免改写原文；这不是原始 Markdown 源码。四张原图已保存到 `assets/img/posts/`，无需从旧域名加载。演示文章和占位封面已移除。
 
 修改头像配置后需要重启预览。浏览器可能缓存旧 favicon；如果标签页图标未更新，可关闭该标签页后重新打开，或使用无痕窗口检查。
 
@@ -175,6 +186,7 @@ Invoke-BlogBundle -Arguments @('lock', '--add-platform', 'x86_64-linux')
 
 ## 本次验证记录（2026-12-03）
 
+- 原文迁移核对：四篇文章共 46 个正文段落与原站渲染文本一致，标题和精确发布时间一致；四张配图的文件内容一致。根路径及项目子路径均通过检查，每套 12 个页面、23 个内部链接，搜索索引仅包含原站四篇文章。
 - Windows Ruby 3.4.13、Jekyll 4.4.1、Chirpy 7.6.0 已完成依赖安装和生产构建。
 - 根路径与 `/my-blog` 项目子路径均通过 HTMLProofer：每套 9 个页面、20 个内部链接，并检查图片和脚本。
 - 浏览器已验证首页、文章、分类、标签、归档、关于页、中文搜索、明暗切换和窄屏侧栏导航。
