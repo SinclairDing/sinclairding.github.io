@@ -1,6 +1,6 @@
 # beyeting' blog
 
-基于 Jekyll 和 Chirpy 的中文个人博客。发布目标为 `https://sinclairding.github.io/`，源码仓库为 `https://github.com/SinclairDing/sinclairding.github.io`。尚未修改 `blog.beyeting.com` 的域名或内容。示例文章不是从旧博客恢复的文章。
+基于 Jekyll 和 Chirpy 的中文个人博客。已发布到 <https://sinclairding.github.io/>，源码仓库为 <https://github.com/SinclairDing/sinclairding.github.io>。没有修改 `blog.beyeting.com` 的域名或内容。示例文章不是从旧博客恢复的文章。
 
 ## 环境与来源
 
@@ -36,6 +36,12 @@ cd C:\Users\beyeting\Documents\ChatGPT\Site\beyeting-blog
 ```
 
 打开 <http://127.0.0.1:4000>，终端保持运行，按 `Ctrl+C` 停止。端口被占用时使用 `.\tools\preview.ps1 -Port 4001`。脚本使用轮询检测修改，不需要 Windows 可选的 `wdm` 扩展。
+
+若 Windows PowerShell 提示“在此系统上禁止运行脚本”，使用下面的命令启动；执行策略仅对该次 PowerShell 进程生效：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\preview.ps1"
+```
 
 Linux/macOS 可安装相同版本的 Ruby，然后运行：
 
@@ -78,9 +84,17 @@ tags: [日常]
 
 ## GitHub Pages 部署
 
-当前工程已初始化独立的 `main` 分支，`origin` 已配置为 `https://github.com/SinclairDing/sinclairding.github.io.git`。GitHub 端需使用同名公开仓库，并在 Pages 设置中选择 GitHub Actions。以下通用初始化示例适用于另起一个尚未初始化的工程；当前目录无需重复运行 `git init` 或 `git remote add`。
+当前工程已初始化独立的 `main` 分支，`origin` 已配置为 `https://github.com/SinclairDing/sinclairding.github.io.git`。同名公开仓库已创建，Pages 已设置为 GitHub Actions，HTTPS 已启用。以下通用初始化示例适用于另起一个尚未初始化的工程；当前目录无需重复运行 `git init` 或 `git remote add`。
 
-仓库创建且 Pages 启用后，可以在当前目录运行 `git push -u origin main`；首次提交带有 `[skip ci]`，首次发布需要在 Actions 中手动运行 **Build and Deploy**。后续常规提交并推送 `main` 会自动构建发布。
+首次发布已通过手动运行 **Build and Deploy** 完成。后续在当前目录修改文章或配置后，正常提交并推送即可自动构建发布，不要在日常提交信息中加入 `[skip ci]`：
+
+```powershell
+git add .
+git commit -m "Update blog"
+git push
+```
+
+在 <https://github.com/SinclairDing/sinclairding.github.io/actions> 查看进度，成功后访问站点。仅修改 README、LICENSE 或 .gitignore 的提交不会触发构建；需要重新发布时也可在 Actions 中手动运行工作流。
 
 同一份源码可以交给 GitHub 构建，不要求你的电脑持续开机，也不要求在电脑上运行 Ruby。
 
@@ -100,7 +114,7 @@ tags: [日常]
 
 流程使用 `.ruby-version` 和依赖锁文件，在 Ubuntu 上构建、检查内部链接、上传静态文件并发布。`url` 和 `baseurl` 由 GitHub Pages 提供，因此支持根站点和项目子路径。生成的 `_site` 不需要提交。此流程没有个人访问令牌，使用仓库的内置 `GITHUB_TOKEN`。
 
-只有实际推送并配置 Pages 后才会部署。本次没有执行这些步骤，也没有添加 `CNAME`。以后绑定自定义域名时，应先确认新站正常，再在 Pages 和 DNS 中配置域名；不要提前切换现有博客。
+当前使用 GitHub 默认域名，没有添加 `CNAME`，也没有调整原博客 DNS。以后绑定自定义域名时，应先确认新站正常，再在 Pages 和 DNS 中配置域名。
 
 ## 自有服务器部署
 
@@ -164,7 +178,9 @@ Invoke-BlogBundle -Arguments @('lock', '--add-platform', 'x86_64-linux')
 - Windows Ruby 3.4.13、Jekyll 4.4.1、Chirpy 7.6.0 已完成依赖安装和生产构建。
 - 根路径与 `/my-blog` 项目子路径均通过 HTMLProofer：每套 9 个页面、20 个内部链接，并检查图片和脚本。
 - 浏览器已验证首页、文章、分类、标签、归档、关于页、中文搜索、明暗切换和窄屏侧栏导航。
-- 未创建或推送远程仓库，GitHub Actions 云端运行和服务器上线尚未执行。本地预览检查结束后已停止，重新运行 `tools/preview.ps1` 即可启动。
+- GitHub Actions 首次构建、内部链接检查及 Pages 发布均成功：[首次部署记录](https://github.com/SinclairDing/sinclairding.github.io/actions/runs/47051179281)。
+- 线上首页、文章、分类、标签、归档、关于、搜索索引、RSS、头像及圆形 favicon 均返回 HTTP 200；头像和圆形 favicon 与源码文件一致。
+- 线上浏览器交互复测受浏览器连接超时影响；前述交互已在本地验证。没有进行自有服务器部署或原域名迁移。本地预览需运行 `tools/preview.ps1` 启动。
 
 ## 许可
 
