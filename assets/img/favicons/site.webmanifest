@@ -1,0 +1,25 @@
+---
+layout: null
+---
+{
+  "name": {{ site.title | jsonify }},
+  "short_name": {{ site.title | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "icons": [
+    {
+      "src": {{ '/assets/img/favicons/android-chrome-192x192.png' | relative_url | jsonify }},
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": {{ '/assets/img/favicons/android-chrome-512x512.png' | relative_url | jsonify }},
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": {{ '/' | relative_url | jsonify }},
+  "scope": {{ '/' | relative_url | jsonify }},
+  "theme_color": "#2a1e6b",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}

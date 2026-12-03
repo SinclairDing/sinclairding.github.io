@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="示例封面：远山与一轮落日">
+  <rect width="1200" height="630" fill="#dce9ec"/>
+  <circle cx="865" cy="190" r="75" fill="#e5ad78"/>
+  <path d="M0 470 250 200 530 480 750 285 1200 580v50H0z" fill="#799aa4"/>
+  <path d="M0 580 320 365 680 610 1010 390 1200 520v110H0z" fill="#416776"/>
+  <path d="M0 610c260-100 470 95 720-10s340-90 480-35v65H0z" fill="#294d58"/>
+</svg>
